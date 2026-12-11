@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunrise lamp assembly guide</title>
+<meta name="claude:search" content="A step-by-step assembly guide for a 3D-printed sunrise alarm lamp: an electronics base with a screen, and a light tower with an LED strip wound around a core. Each step lights up the part to work on in a drawing beside clear instructions, with done boxes. Reference tables list screws and glue, cable routes and how to open it again. Similar to a furniture or kit assembly manual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same patient bench instructor as the board guide, one step at a time
+   IDEA: a kit assembly manual: the lamp drawn as parts, the current one lit up
+   PICTURE: the lamp from the side, the base from above, the core and the panel, drawn per step
+   COLOUR: white, ink, PLA black parts, warm white light, hot-iron orange accent
+   TYPE: Archivo + Inter, as in the board guide
+   LAYOUT: drawing left, step card right; stacks on phones; reference sections below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1217);--ink:light-dark(#15181d,#e7eaee);--mute:light-dark(#5b6270,#9aa3b0);--line:light-dark(#e3e6ea,#262c35);--card:light-dark(#f4f6f8,#161b22);--acc:#f26b1d;--pla:light-dark(#2b2e33,#3a3f47);--plal:light-dark(#9aa1aa,#5d646e);--white:light-dark(#fbfaf6,#e9e6dc);--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#c2311f,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+h2{font-size:28px;font-weight:700;margin-bottom:14px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:70ch;margin:10px 0 0}
+.hint{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+.fig{background:var(--card);border-radius:14px;padding:12px}
+.fig svg{display:block;width:100%;height:auto;max-height:78vh}
+.fig svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;fill:var(--ink);font:500 13px Inter,sans-serif}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.card{position:sticky;top:12px}
+.count{font-size:14px;color:var(--mute);font-weight:500}
+.card h3{font-size:clamp(24px,2.6vw,32px);margin:4px 0 10px}
+.why{margin:0 0 12px}
+.card h4{font:600 13px Inter,sans-serif;color:var(--mute);margin:16px 0 6px}
+ol,ul{margin:0;padding-left:22px}li{margin:4px 0}
+.chk{border-left:4px solid var(--ok);padding:8px 12px;background:var(--card)}
+.warn{border-left:4px solid var(--bad);padding:8px 12px;background:var(--card);margin-top:10px}
+.nav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.done{display:flex;gap:8px;align-items:center;margin-left:auto;font-size:15px}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-top:18px}
+.steps button{flex:none;min-height:40px;padding:0 12px;font-size:14px}
+.steps button.d::after{content:" ✓";color:var(--ok)}
+.steps button.cur{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.card{position:static}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 1.4s ease-in-out infinite}@keyframes p{50%{opacity:.4}}}
+</style>
+<section class="band"><div class="wrap">
+<h1>Assembling the sunrise lamp</h1>
+<p class="lede">From the printed parts to a lamp on your nightstand, in ten steps. The drawing shows the part each step is about in orange. "Left" and "right" always mean as seen from the front, where the screen is. Keep the adapter unplugged whenever your hands are inside the lamp.</p>
+<div class="steps" id="steps" role="tablist" aria-label="Steps"></div>
+<div class="main">
+ <div class="fig"><svg id="pic" viewBox="0 0 540 660" role="img" aria-label="Drawing for the current step"></svg><p class="hint" id="phint"></p></div>
+ <div class="card" id="card"></div>
+</div>
+</div></section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tool{background:var(--bg);border-radius:12px;padding:14px 16px}
+.tool b{display:block;font-family:Archivo;font-size:17px;margin-bottom:4px}
+.tool p{margin:0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2>What you need besides the prints</h2>
+<div class="grid3">
+ <div class="tool"><b>8 × M3 screws, 8–10 mm, flat head</b><p>Countersunk (flat) heads sit flush in the tray and deck holes. Four hold the tray to the base, four hold the deck on top. Ordinary M3 machine screws cut their own thread in the 2.6 mm holes.</p></div>
+ <div class="tool"><b>Small Phillips screwdriver</b><p>For the M3 screws. Turn until snug and stop: PLA threads strip if you keep going.</p></div>
+ <div class="tool"><b>Small flat screwdriver</b><p>For the screw terminals and the LCD's contrast screw.</p></div>
+ <div class="tool"><b>2–3 small zip ties</b><p>Up to 5 mm wide, to tie the adapter cable to the small bridge on the tray.</p></div>
+ <div class="tool"><b>Electrical tape</b><p>To cover the strip's cut end and hold it down at the top of the core.</p></div>
+ <div class="tool"><b>Isopropyl alcohol and a cloth</b><p>Wipe the core before the strip goes on. Finger grease is why strip adhesive lets go.</p></div>
+ <div class="tool"><b>Hobby knife and fine sandpaper</b><p>Clean brims and the small first-layer lip off edges that slide into other parts.</p></div>
+ <div class="tool"><b>Marker</b><p>To write REAR on four parts in step 1.</p></div>
+ <div class="tool"><b>Optional: hot glue gun</b><p>A dab on each LCD peg if the screen feels loose. Hot glue peels off later if you need to take it out.</p></div>
+ <div class="tool"><b>Only if the strip wires are short</b><p>2 lever connectors (such as Wago 221) or a 2-way screw terminal block, plus your 18 AWG wire, to lengthen them without soldering (step 2).</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Screws, glue or nothing</h2>
+<p class="hint">Almost nothing is glued, so any part can come out and be reprinted. Don't use superglue anywhere near the white parts: its fumes leave a white haze on plastic.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Joint</th><th>Held by</th><th>Why</th></tr></thead><tbody>
+<tr><td>Tray to shell</td><td>4 screws from below</td><td>So you can lift the lamp by its base without the electronics falling out of the bottom.</td></tr>
+<tr><td>Deck to shell</td><td>4 screws from above</td><td>So lifting the lamp by the light column doesn't pull the top off and tug the strip wires.</td></tr>
+<tr><td>Clips in the tray</td><td>Push fit (your 2-dot test)</td><td>Firm enough, and the board's weight keeps them down.</td></tr>
+<tr><td>Board on the clips</td><td>Snap fit</td><td>Lifts out by spreading the clip fingers.</td></tr>
+<tr><td>LCD on the panel</td><td>4 pegs, optional hot glue dab</td><td>Push fit was good on your test print; glue only if it wobbles.</td></tr>
+<tr><td>IR module</td><td>2 snap tabs</td><td>Spread the tabs to take it out.</td></tr>
+<tr><td>Front panel</td><td>Slides into 2 guides</td><td>The deck above stops it lifting out.</td></tr>
+<tr><td>LED strip on the core</td><td>Its own sticky back, plus the spiral ridge</td><td>The ridge keeps each turn in place even if the adhesive softens when warm.</td></tr>
+<tr><td>Core, diffuser, cap</td><td>Push fit on the rings</td><td>So you can rewind or replace the strip. Gravity keeps them in place.</td></tr>
+<tr><td>Adapter cable</td><td>Zip tie to the tray's bridge</td><td>A tug on the cable pulls the tray, not the screw terminal.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2>Where each cable goes</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Cable</th><th>From</th><th>Route</th><th>To</th></tr></thead><tbody>
+<tr><td>12 V adapter</td><td>Wall socket</td><td>In through the bottom of the rear slot, zip-tied to the tray's bridge</td><td>J2 terminal: red to +, black to −</td></tr>
+<tr><td>LED strip</td><td>Bottom end of the strip</td><td>Through the slot at the bottom of the core, down the inside of the core, through the deck's big hole</td><td>J1 terminal: red to Strip +, black to Strip −</td></tr>
+<tr><td>LCD (4 jumpers)</td><td>LCD backpack</td><td>From the panel back to the front of the board</td><td>Board's LCD socket, same names</td></tr>
+<tr><td>IR (3 jumpers)</td><td>IR module pins, pointing up</td><td>Over to the front of the board</td><td>Board's IR socket: −, +, S</td></tr>
+<tr><td>USB (only for new code)</td><td>Your computer</td><td>In through the upper part of the rear slot</td><td>Nano's USB-C port. No need to open the lamp.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Opening it again later</h2>
+<ol>
+ <li>Unplug the adapter.</li>
+ <li>Lift off the cap, then the diffuser.</li>
+ <li>Undo the 4 deck screws. Lift the deck and core together just enough to reach J1, unscrew the strip wires, then set the deck and core aside.</li>
+ <li>Now you can reach the board from above. Slide the front panel up out of its guides to reach the LCD's contrast screw.</li>
+ <li>To take the board out: unscrew J2, undo the 4 tray screws, lift the shell off, and spread the clip fingers.</li>
+</ol>
+<p class="hint" style="margin-top:12px">Three things are still assumptions in the model, each one setting in the file: the red wire loop is on the right edge of the board; the USB is 29 mm from the board's left rear corner, which is where the rear slot sits; and the LCD's jumper plugs leave on the right. Step 4 shows how to check the first two. The IR holder is the version from your last test print.</p>
+</div></section>
+
+<script>
+{
+const S=[
+ {t:'Clean up and mark the rear',v:'stack',h:['tray','shell','deck','core','diff','cap'],marks:1,
+  why:'Each part fits only one way round. Marking the rear now stops you from building the base backwards.',
+  how:['Remove brims and strings. With a hobby knife, scrape the small lip of the first layer off edges that slide into other parts: the tray edge, the deck edge, the bottom of the core, and the rings on the deck and cap.','Write REAR with a marker on four parts. Shell: the wall with the tall slot. Tray: the side with the small bridge. Deck: the side where the inner ring has a gap. Core: the side with the slot at its bottom.','Dry-fit everything without electronics. The shell drops over the tray, around its four small blocks. The deck drops into the step at the top of the shell. The core slides over the deck\'s inner ring. The diffuser stands inside the deck\'s outer rim. The cap goes on top.','Take it all apart again.'],
+  chk:'Every part stacks without force, and all the REAR marks line up.',
+  warn:'Never force a tight fit. PLA cracks before it stretches. Scrape or sand a little and try again.'},
+ {t:'Wind the LED strip',v:'core',
+  why:'The strip goes on first, so its glue has a day to bond before the lamp gets warm.',
+  how:['Wipe the core with isopropyl alcohol and let it dry.','Check how long the wires on the strip\'s bottom end are. In step 8 they have to reach the J1 terminal at the rear of the board while you hold the deck just above the base. That takes roughly 12 cm. If they are shorter, extend them without soldering: join each strip wire to a piece of your 18 AWG wire with a lever connector (such as Wago 221) or a 2-way screw terminal block. Mark the black one with tape if both new wires are red.','Hold the core with its slot at the bottom, facing you. Push the wires through the slot from outside into the core, so the strip starts right at the slot.','Peel about 20 cm of backing at a time, not all at once. Lay the strip in the channel between the ridges and press it down with your thumb as you turn the core. The ridge shows the way: just follow it upward.','Don\'t stretch, twist or kink the strip. It bends only over its flat face, which is why it winds as a spiral.','About 10 turns use up the 3 m, ending near the top. Cover the bare cut end with a small piece of electrical tape and fold the tape onto the core so the end can\'t lift.'],
+  chk:'The strip lies flat in the channel all the way up, never on top of a ridge, and both wires come out inside the core.',
+  warn:'Cut the strip only on its marked cut lines.'},
+ {t:'Screen and IR into the panel',v:'panel',
+  why:'The panel is one unit with its two modules. Its jumper wires connect it to the board later.',
+  how:['LCD: from behind the panel, screen facing the window, push its four corner holes onto the four pegs until the board rests on the posts. The screen frame pokes about 1 mm through the window.','Turn the LCD so the backpack\'s 4 pins point to the side away from the IR window. That side has the room for the plugs.','Optional: a small dab of hot glue on each peg tip if the LCD wobbles.','IR: pins up, receiver facing the panel. Push the board straight in until both tabs click over its back.','Push the jumpers\' female ends onto the modules: LCD GND, VCC, SDA, SCL and IR −, +, S. Put a tape label "LCD" or "IR" on the male ends.'],
+  chk:'The screen is centred in its window, and the receiver sits in the small window without touching its edges.'},
+ {t:'Clips and board on the tray',v:'tray',stage:4,
+  why:'Four clips hold the board: two on the front edge and one on each side. None touch the rear edge, where the USB and the screw terminals are.',
+  how:['Lay the tray with REAR away from you. The drawing names the slots: columns A to G from left to right, rows 1 to 6 from the front.','Front edge: clips in B1 and F1.','On the side with the red wire loop, the clip goes near the front: G2 if the loop is on the right, A2 if it is on the left. On the other side, the clip goes in the middle: A4 or G4.','Each clip\'s hook faces inward, toward where the board will be. Push each tongue fully into its slot.','Hold the board with the USB toward the rear. Lower it straight down onto the four clips and press next to each clip until it clicks.','Check the USB position: seen from the front, its centre should be about 16 mm left of the tray\'s middle, 29 mm from the board\'s left edge. That is where the rear slot is.'],
+  chk:'The board rests on all four ledges and can\'t lift up. Nothing underneath touches the tray.',
+  warn:'If the USB is on the right side instead, stop here and tell me. The rear slot would be in the wrong place.'},
+ {t:'Adapter cable and zip tie',v:'tray',stage:5,
+  why:'The zip tie takes any pull on the cable, so it never reaches the screw terminal.',
+  how:['Adapter unplugged from the wall.','Screw the red wire into J2 + and the black into J2 −. Tug each one.','Lay the cable toward the rear, past the small bridge on the tray, to the spot under the rear slot.','Thread a zip tie through the bridge\'s tunnel and around the cable, and pull it tight. Leave 2 to 3 cm of slack between the tie and the terminal.','Cut the zip tie\'s tail.'],
+  chk:'A gentle pull on the cable moves the whole tray, and the wires in J2 don\'t move.'},
+ {t:'Shell on, tray screws',v:'tray',stage:6,
+  why:'The shell goes over everything from above. The panel waits outside, connected by its wires.',
+  how:['Plug the panel\'s LCD and IR jumpers into the board\'s LCD and IR sockets, matching the names. Let the panel lie on the table in front of the tray.','Lower the shell straight down over the tray. The rear slot goes over the adapter cable, which slips into the slot\'s bottom. The panel wires pass through the big front opening.','The shell sits around the four small blocks on the tray.','Lay the base on its side, holding the tray against the shell. Drive 4 screws up through the tray\'s corner holes into the posts. Snug, then stop.','Stand it up.'],
+  chk:'No wire is trapped under the shell\'s wall.'},
+ {t:'Panel in, first power-up',v:'tray',stage:7,
+  why:'Test the electronics now, while everything is still easy to reach.',
+  how:['Lift the panel and lower it from above into the two guides behind the front wall, screen facing out. It stands on the tray.','Push the panel wires back so they don\'t lean on the RTC.','Plug in the adapter. The LCD should show the time.','If the text is faint or shows boxes, pull the panel up a little and turn the contrast screw on the back of the LCD with a small screwdriver.','Point the remote at the small window and press OK: "Set wake" appears. Press * to cancel.','Unplug the adapter.'],
+  chk:'The time shows on the screen, and the remote works through the window.'},
+ {t:'Strip wires and the deck',v:'tray',stage:8,
+  why:'The top of the lamp sits on the deck. Its wires connect to the board before the deck closes the base.',
+  how:['Place the core on the deck: the core\'s slot over the gap in the deck\'s inner ring, both REAR marks together. The core slides over the ring.','The strip wires run from the slot into the core and down through the deck\'s big hole.','Adapter unplugged. Hold the deck and core just above the base. Reach in from above and screw the strip\'s red wire into J1 Strip + and the black into J1 Strip −. Tug each one.','Lower the deck into the step at the top of the shell. Push the spare wire toward the rear so it doesn\'t lie on the RTC.','Drive 4 screws down through the deck\'s corner holes into the posts.'],
+  chk:'The deck sits flat all round, and no wire is caught under its edge.',
+  warn:'Black goes to Strip −, the MOSFET side. If it goes straight to ground, the strip is always on (lesson 1).'},
+ {t:'Diffuser and cap',v:'stack',h:['diff','cap'],
+  why:'The last two parts: the thin white tube that blends the light, and the vented lid.',
+  how:['Slide the diffuser down over the core into the deck\'s outer rim. Hold it near the bottom: the wall is thin.','Press the cap on, vents up: its inner ring goes into the core, its outer rim around the top of the diffuser.'],
+  chk:'The diffuser stands straight and the cap sits level.'},
+ {t:'Final test and heat check',v:'final',
+  why:'Last check: the full sunrise from the wall plug, and how warm the core gets at full brightness.',
+  how:['Plug in. Set the wake time 2 minutes ahead with the remote and watch the light fade up.','For a faster test, upload the sketch with fadeDuration 20000 through the USB in the rear slot. Set it back to 20 minutes afterwards.','Leave it at full brightness for 15 to 20 minutes. Hold your hand over the cap: warm air rising means the chimney works.','Lift the cap and touch the core. Warm is fine.'],
+  chk:'The light fades up by itself, and the core is warm, not hot.',
+  warn:'If the core is too hot to keep your hand on for a few seconds, unplug and tell me. PLA softens around 55–60 °C, and a brightness cap in the code fixes it.'}
+];
+let cur=0,done=[];
+try{const s=JSON.parse(localStorage.getItem('sunassembly')||'{}');cur=s.cur||0;done=s.done||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('sunassembly',JSON.stringify({cur,done}))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const ACC='#f26b1d',WARM='#ffd27a';
+const lbl=(x,y,t,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+const lead=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mute)" stroke-width="1"/>`;
+
+function stack(h,marks){
+ const k=1.95,cx=172,B=640,Y=z=>B-z*k,W=w=>w*k/2;
+ const on=p=>h.includes(p);
+ const fl=(p,base)=>on(p)?`fill="${base}" stroke="${ACC}" stroke-width="3"`:`fill="${base}" stroke="var(--plal)" stroke-width="1" opacity=".45"`;
+ const part=(p,z0,parts,label)=>{
+  let s=`<g>${parts}</g>`;
+  const ly=Y(z0);
+  s+=lead(cx+W(156)+6,ly,338,ly)+lbl(344,ly+4,label);
+  if(marks&&on(p))s+=`<g><rect x="${cx+W(156)-34}" y="${ly-11}" width="30" height="20" rx="4" fill="${ACC}"/><text x="${cx+W(156)-19}" y="${ly+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700;font-size:11px">R</text></g>`;
+  return s};
+ let s='';
+ s+=lbl(cx-W(156),28,'← front (screen)')+lbl(cx+W(156),28,'rear →','end');
+ // tray
+ s+=part('tray',2.5,`<rect x="${cx-W(156)}" y="${Y(5)}" width="${2*W(156)}" height="${5*k}" rx="3" ${fl('tray','var(--pla)')}/>`,'Tray (bridge = rear)');
+ // shell
+ const z1=19;
+ s+=part('shell',z1+40,`<rect x="${cx-W(156)}" y="${Y(z1+79)}" width="${2*W(156)}" height="${79*k}" rx="4" ${fl('shell','var(--pla)')}/><rect x="${cx+W(156)-3}" y="${Y(z1+46)}" width="6" height="${46*k}" fill="var(--card)"/>`,'Shell (tall slot = rear)');
+ // deck
+ const z2=z1+79+16;
+ s+=part('deck',z2+3,`<rect x="${cx-W(150)}" y="${Y(z2+2.5)}" width="${2*W(150)}" height="${2.5*k+2}" rx="2" ${fl('deck','var(--pla)')}/><rect x="${cx-W(146)}" y="${Y(z2+7.5)}" width="${2*k}" height="${5*k}" ${fl('deck','var(--pla)')}/><rect x="${cx+W(146)-2*k}" y="${Y(z2+7.5)}" width="${2*k}" height="${5*k}" ${fl('deck','var(--pla)')}/><rect x="${cx-W(98)}" y="${Y(z2+6.5)}" width="${2*k}" height="${4*k}" ${fl('deck','var(--pla)')}/><rect x="${cx+W(98)-2*k}" y="${Y(z2+6.5)}" width="${2*k}" height="${4*k}" ${fl('deck','var(--pla)')}/>`,'Deck (ring gap = rear)');
+ // core
+ const z3=z2+7.5+16;let hel='';
+ for(let i=0;i<=10;i++){const zz=z3+5+i*10.5;hel+=`<line x1="${cx-W(100)}" y1="${Y(zz)}" x2="${cx+W(100)}" y2="${Y(zz+5.2)}" stroke="var(--plal)" stroke-width="1.2"/>`}
+ s+=part('core',z3+30,`<rect x="${cx-W(100)}" y="${Y(z3+125.5)}" width="${2*W(100)}" height="${125.5*k}" rx="3" ${fl('core','var(--white)')}/>${hel}<rect x="${cx+W(100)-10}" y="${Y(z3+10)}" width="10" height="${10*k}" fill="var(--card)"/>`,'Core (bottom slot = rear)');
+ // diffuser: drawn around the core, lifted a little
+ s+=`<rect x="${cx-W(141)}" y="${Y(z3+125.5)}" width="${2*W(141)}" height="${125.5*k}" rx="3" fill="${on('diff')?WARM:'none'}" fill-opacity=".18" ${on('diff')?`stroke="${ACC}" stroke-width="3"`:'stroke="var(--plal)" stroke-dasharray="5 4" opacity=".6"'}/>`;
+ s+=lead(cx+W(141)+6,Y(z3+95),338,Y(z3+95))+lbl(344,Y(z3+95)+4,'Diffuser (around the core)');
+ // cap
+ const z4=z3+125.5+14;
+ s+=part('cap',z4+1,`<rect x="${cx-W(146)}" y="${Y(z4+1.7)}" width="${2*W(146)}" height="${1.7*k+3}" rx="2" ${fl('cap','var(--pla)')}/>`,'Cap (vents up)');
+ return s}
+
+function core(){
+ const k=2.6,cx=250,top=70,H=125.5*k,Wd=100*k,x0=cx-Wd/2,B=top+H;
+ const Y=z=>B-z*k;let s='';
+ s+=`<defs><clipPath id="cc"><rect x="${x0}" y="${top}" width="${Wd}" height="${H}" rx="6"/></clipPath></defs>`;
+ s+=`<rect x="${x0}" y="${top}" width="${Wd}" height="${H}" rx="6" fill="var(--white)" stroke="var(--plal)"/>`;
+ s+='<g clip-path="url(#cc)">';
+ for(let i=0;i<10;i++){const z=5+i*10.5,wound=i<6;
+  s+=`<polygon points="${x0},${Y(z+2)} ${x0+Wd},${Y(z+2+5.25)} ${x0+Wd},${Y(z+10+5.25)} ${x0},${Y(z+10)}" fill="${wound?WARM:'none'}" stroke="${wound?'#d89a2a':'none'}"/>`;}
+ for(let i=0;i<=10;i++){const z=5+i*10.5;s+=`<line x1="${x0}" y1="${Y(z+1)}" x2="${x0+Wd}" y2="${Y(z+1+5.25)}" stroke="var(--plal)" stroke-width="3"/>`}
+ s+='</g>';
+ s+=`<rect x="${cx-6*k}" y="${Y(10)}" width="${12*k}" height="${10*k}" fill="var(--card)" stroke="${ACC}" stroke-width="3" class="pulse"/>`;
+ s+=`<path d="M${cx-8} ${Y(3)} q -10 40 -40 60" stroke="#d7322a" stroke-width="3.5" fill="none" stroke-dasharray="6 4"/><path d="M${cx+8} ${Y(3)} q 10 40 40 60" stroke="#222" stroke-width="3.5" fill="none" stroke-dasharray="6 4"/>`;
+ s+=lbl(cx-58,Y(-26),'red','end')+lbl(cx+58,Y(-26),'black');
+ s+=`<path d="M${x0+Wd+18} ${Y(20)} L${x0+Wd+18} ${Y(110)}" stroke="${ACC}" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ACC}"/></marker></defs>`;
+ s+=lbl(x0+Wd+28,Y(68),'wind up,')+lbl(x0+Wd+28,Y(68)+18,'follow')+lbl(x0+Wd+28,Y(68)+36,'the ridge');
+ s+=`<rect x="${x0+Wd*0.3}" y="${Y(118)}" width="22" height="14" fill="#333" opacity=".85"/>`+lead(x0+Wd*0.3+22,Y(118)+6,x0+Wd+18,Y(122))+lbl(x0+Wd+26,Y(122)+4,'tape the cut end');
+ s+=lbl(x0-10,Y(6),'slot at the bottom','end')+lbl(x0-10,Y(6)+18,'(rear)','end');
+ s+=lbl(cx,40,'Core seen from the rear, 6 of 10 turns wound','middle');
+ return s}
+
+function panel(){
+ const k=3.6,cx=270,top=90,Hh=76*k,Ww=124*k,x0=cx-Ww/2;
+ const X=x=>cx-x*k,Y=y=>top+Hh-y*k;let s='';
+ s+=lbl(cx,24,'Front panel seen from BEHIND (left and right swap)','middle');
+ s+=`<rect x="${x0}" y="${top}" width="${Ww}" height="${Hh}" rx="4" fill="var(--pla)"/>`;
+ const lcx=10,lcy=38;
+ s+=`<rect x="${X(lcx+40)}" y="${Y(lcy+18)}" width="${80*k}" height="${36*k}" rx="3" fill="#2f7d4a" stroke="${ACC}" stroke-width="3"/>`;
+ for(const sx of[-1,1])for(const sy of[-1,1])s+=`<circle cx="${X(lcx+sx*37.5)}" cy="${Y(lcy+sy*15.5)}" r="6" fill="#ddd" stroke="#555"/>`;
+ s+=`<rect x="${X(lcx+24)}" y="${Y(lcy+15)}" width="${44*k}" height="${20*k}" rx="2" fill="#1d4f8f" stroke="#0b2140"/>`;
+ for(let i=0;i<4;i++)s+=`<line x1="${X(lcx+40)}" y1="${Y(lcy+4.5-i*3)}" x2="${X(lcx+44)}" y2="${Y(lcy+4.5-i*3)}" stroke="#ddd" stroke-width="3"/>`;
+ s+=`<path d="M${X(lcx+44)} ${Y(lcy)} h-40" stroke="${ACC}" stroke-width="3" marker-end="url(#ar2)"/><defs><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ACC}"/></marker></defs>`;
+ s+=lbl(x0,top+Hh+28,'← the LCD plugs need room on this side');
+ s+=lbl(x0,top+Hh+52,'LCD: 4 pegs through its corner holes, backpack facing you');
+ const ix=-43,iy=40.4;
+ s+=`<rect x="${X(ix+8)}" y="${Y(iy+9.4)}" width="${16*k}" height="${18.8*k}" fill="#111" stroke="${ACC}" stroke-width="3" class="pulse"/>`;
+ for(const sx of[-1,1])s+=`<rect x="${X(ix+sx*9.4)-(sx>0?0:4)}" y="${Y(iy+4)}" width="4" height="${8*k}" fill="#9aa1aa"/>`;
+ for(let i=0;i<3;i++)s+=`<line x1="${X(ix-2.5+i*2.5)}" y1="${Y(iy+9.4)}" x2="${X(ix-2.5+i*2.5)}" y2="${Y(iy+16)}" stroke="#ddd" stroke-width="3"/>`;
+ s+=lbl(x0+Ww,62,'IR: pins up,','end');
+ s+=lbl(x0+Ww,80,'two snap tabs hold it','end');
+ return s}
+
+function tray(st){
+ const k=2.9,cx=270,cy=330,X=x=>cx+x*k,Y=y=>cy-y*k;
+ const R=(x1,y1,x2,y2,a)=>`<rect x="${X(Math.min(x1,x2))}" y="${Y(Math.max(y1,y2))}" width="${Math.abs(x2-x1)*k}" height="${Math.abs(y2-y1)*k}" ${a}/>`;
+ let s='';
+ s+=lbl(cx,30,'Base seen from above','middle')+lbl(cx,58,'REAR','middle')+lbl(cx,Y(-78)+42,'FRONT (screen side)','middle');
+ s+=R(-78,-78,78,78,`rx="${14*k}" fill="var(--pla)" opacity=".9"`);
+ const wallOp=st>=6?1:.35;
+ s+=`<rect x="${X(-76.4)}" y="${Y(76.4)}" width="${152.8*k}" height="${152.8*k}" rx="${12.4*k}" fill="none" stroke="var(--plal)" stroke-width="${st===6?5:3}" opacity="${wallOp}" ${st===6?'class="pulse"':''}/>`;
+ s+=R(-24,74,-8,80,'fill="var(--card)"');
+ const cols='ABCDEFG';
+ for(let c=0;c<7;c++)for(let r=0;r<6;r++){const x=-45+c*15,y=-30+r*15;s+=R(x-2.1,y-4.1,x+2.1,y+4.1,'fill="#0c0d0f"')+R(x-4.1,y-2.1,x+4.1,y+2.1,'fill="#0c0d0f"')}
+ for(let c=0;c<7;c++)s+=`<text x="${X(-45+c*15)}" y="${Y(-38)+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:12px">${cols[c]}</text>`;
+ for(let r=0;r<6;r++)s+=`<text x="${X(-55)}" y="${Y(-30+r*15)+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:12px">${r+1}</text>`;
+ s+=R(-8,64.4,4,70.4,`rx="2" fill="#6b727c" ${st===5?`stroke="${ACC}" stroke-width="3"`:''}`);
+ if(st>=4){
+  s+=R(-45,-23.6,45,46.4,`rx="3" fill="#1d4f8f" stroke="${st===4?ACC:'#0b2140'}" stroke-width="${st===4?3:1}"`);
+  s+=R(45,3,49,20,'rx="3" fill="#d7322a"');
+  s+=R(-20.5,46.4,-11.5,63.4,'rx="1" fill="#c0c5cc"');
+  s+=R(8,39,18,46.4,'fill="#2ea36b"')+R(24,39,34,46.4,'fill="#2ea36b"');
+  s+=`<text x="${X(13)}" y="${Y(30)}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:12px">J1</text><text x="${X(29)}" y="${Y(30)}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:12px">J2</text>`;
+  s+=`<text x="${X(0)}" y="${Y(8)}" text-anchor="middle" style="fill:#fff;stroke:none">perfboard</text>`;
+  const clip=(x1,y1,x2,y2)=>R(x1,y1,x2,y2,`rx="1" fill="#9aa1aa" stroke="${st===4?ACC:'#444'}" stroke-width="${st===4?3:1}" ${st===4?'class="pulse"':''}`);
+  s+=clip(-34,-33,-26,-23.6)+clip(26,-33,34,-23.6)+clip(45,-19,48.5,-11)+clip(-48.5,11,-45,19);
+ }
+ if(st>=5){
+  const p=`M${X(29)} ${Y(46)} C${X(29)} ${Y(58)} ${X(14)} ${Y(66)} ${X(-2)} ${Y(67.4)} S${X(-16)} ${Y(70)} ${X(-16)} ${Y(92)}`;
+  s+=`<path d="${p}" stroke="#111" stroke-width="9" fill="none" stroke-linecap="round"/><path d="${p}" stroke="${st===5?ACC:'#555'}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  s+=R(-3,62,-1,73,'fill="#eee"');
+ }
+ if(st>=7){
+  s+=R(-62,-76.4,62,-74,`fill="#555" stroke="${st===7?ACC:'#333'}" stroke-width="${st===7?3:1}"`);
+  s+=R(-30,-74,50,-58,'fill="#2f7d4a" opacity=".85"')+R(-51,-74,-35,-55,'fill="#111"');
+ }
+ if(st===6||st===8)for(const sx of[-1,1])for(const sy of[-1,1])s+=`<circle cx="${X(sx*70.4)}" cy="${Y(sy*70.4)}" r="8" fill="${ACC}" class="pulse"/>`;
+ if(st===8){
+  s+=`<circle cx="${X(0)}" cy="${Y(0)}" r="${40*k}" fill="none" stroke="${ACC}" stroke-width="3" stroke-dasharray="8 6"/>`;
+  s+=`<path d="M${X(-2)} ${Y(40)} Q${X(5)} ${Y(50)} ${X(11)} ${Y(44)}" stroke="#d7322a" stroke-width="4" fill="none"/><path d="M${X(2)} ${Y(38)} Q${X(9)} ${Y(46)} ${X(15)} ${Y(42)}" stroke="#111" stroke-width="4" fill="none"/>`;
+ }
+ if(st>=4)s+=lbl(X(-16)-8,Y(70),'USB','end');
+ if(st>=4)s+=lbl(X(52),Y(12),'loop');
+ return s}
+
+function final(){
+ const k=2.35,cx=210,B=625,Y=z=>B-z*k,W=w=>w*k/2;let s='';
+ s+=`<rect x="${cx-W(156)}" y="${Y(81.5)}" width="${2*W(156)}" height="${81.5*k}" rx="6" fill="var(--pla)"/>`;
+ s+=`<rect x="${cx-W(62)}" y="${Y(56)}" width="${2*W(62)}" height="${35*k}" rx="2" fill="#555"/><rect x="${cx-W(20)}" y="${Y(48)}" width="${W(70)}" height="${12*k}" fill="#5fa2e8"/><text x="${cx+3}" y="${Y(41)}" text-anchor="middle" style="fill:#0b2140;stroke:none;font-size:12px;font-weight:600">05:30</text>`;
+ s+=`<rect x="${cx-W(100)}" y="${Y(207)}" width="${2*W(100)}" height="${125.5*k}" fill="${WARM}"/>`;
+ for(let i=0;i<=10;i++){const z=86+i*10.5;s+=`<line x1="${cx-W(100)}" y1="${Y(z)}" x2="${cx+W(100)}" y2="${Y(z+5)}" stroke="#e8a64a" stroke-width="2"/>`}
+ s+=`<rect x="${cx-W(141)}" y="${Y(207)}" width="${2*W(141)}" height="${125.5*k}" rx="4" fill="${WARM}" fill-opacity=".35" stroke="#e8c57a" stroke-width="2"/>`;
+ s+=`<rect x="${cx-W(146)}" y="${Y(209)}" width="${2*W(146)}" height="${3*k}" rx="2" fill="var(--pla)"/>`;
+ const arr=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ACC}" stroke-width="3" marker-end="url(#ar3)"/>`;
+ s+=`<defs><marker id="ar3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ACC}"/></marker></defs>`;
+ s+=arr(cx-W(156)-34,Y(8),cx-W(156)-4,Y(8))+arr(cx,Y(150),cx,Y(200))+arr(cx,Y(212),cx,Y(240));
+ s+=lbl(cx+W(156)+12,Y(8)+4,'cool air in at the sides')+lbl(cx+12,Y(232),'warm air out of the cap');
+ s+=lbl(cx+W(141)+12,Y(150),'core inside')+lbl(cx+W(141)+12,Y(150)+18,'warms up');
+ s+=lbl(cx+W(156)+12,Y(60),'LCD');
+ return s}
+
+const pic=document.getElementById('pic');
+function draw(){
+ const s=S[cur];let h='';
+ if(s.v==='stack')h=stack(s.h,s.marks);
+ if(s.v==='core')h=core();
+ if(s.v==='panel')h=panel();
+ if(s.v==='tray')h=tray(s.stage);
+ if(s.v==='final')h=final();
+ pic.innerHTML=h;
+ const hints={stack:s.marks?'The parts from the side, front on the left. Orange "R" tags: where to write REAR.':'The parts from the side, front on the left. Orange: this step.',core:'Turns 1 to 6 already wound; keep following the ridge up.',panel:'Seen from behind, so the IR window is on the right here and on the left from the front.',tray:'Seen from above, front at the bottom. Screw terminal positions are drawn roughly; yours sit wherever you soldered them on the rear edge.',final:'The finished lamp, with the air path that keeps the core cool.'};
+ document.getElementById('phint').textContent=hints[s.v];
+}
+function card(){
+ const s=S[cur],c=document.getElementById('card');
+ let h=`<div class="count">Step ${cur+1} of ${S.length}</div><h3>${esc(s.t)}</h3><p class="why">${esc(s.why)}</p>`;
+ h+=`<h4>How</h4><ol>${s.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+ if(s.chk)h+=`<h4>Check before moving on</h4><div class="chk">${esc(s.chk)}</div>`;
+ if(s.warn)h+=`<div class="warn">${esc(s.warn)}</div>`;
+ h+=`<div class="nav"><button id="prev" ${cur===0?'disabled':''}>Back</button><button id="next" class="pri" ${cur===S.length-1?'disabled':''}>Next step</button><label class="done"><input type="checkbox" id="dn" ${done.includes(cur)?'checked':''}> Done</label></div>`;
+ c.innerHTML=h;
+ document.getElementById('prev').onclick=()=>go(cur-1);
+ document.getElementById('next').onclick=()=>go(cur+1);
+ document.getElementById('dn').onchange=e=>{done=done.filter(x=>x!==cur);if(e.target.checked)done.push(cur);save();tabs()};
+}
+function tabs(){
+ const el=document.getElementById('steps');
+ el.innerHTML=S.map((s,i)=>`<button role="tab" aria-selected="${i===cur}" class="${i===cur?'cur':''} ${done.includes(i)?'d':''}" data-i="${i}">${i+1}. ${esc(s.t)}</button>`).join('');
+ const b=el.querySelector('.cur');if(b)el.scrollTo({left:b.offsetLeft-el.offsetLeft-20,behavior:'auto'});
+}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));save();tabs();card();draw()}
+document.getElementById('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+go(cur);
+}
+</script>
+</body>
+</html>
