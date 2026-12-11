@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunrise lamp board guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient bench instructor, one step at a time
+   IDEA: the perfboard itself, drawn hole by hole, lit up for the current step
+   PICTURE: the blue board at real proportions, top view or flipped underside
+   COLOUR and TYPE: PCB blue, solder silver, hot-iron orange accent; Archivo + Inter
+   LAYOUT: board left, step card right; stacks on phones; reference sections below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1217);--ink:light-dark(#15181d,#e7eaee);--mute:light-dark(#5b6270,#9aa3b0);--line:light-dark(#e3e6ea,#262c35);--card:light-dark(#f4f6f8,#161b22);--acc:#f26b1d;--blue:#1d4f8f;--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#c2311f,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+h2{font-size:28px;font-weight:700;margin-bottom:14px}
+h3{font-size:20px;font-weight:700}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+.fig{background:var(--card);border-radius:14px;padding:12px}
+.fig svg{display:block;width:100%;height:auto;max-height:78vh}
+.tog{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.hint{font-size:13px;color:var(--mute)}
+.card{position:sticky;top:12px}
+.count{font-size:14px;color:var(--mute);font-weight:500}
+.card h3{font-size:clamp(24px,2.6vw,32px);margin:4px 0 10px}
+.why{margin:0 0 12px}
+.card h4{font:600 13px Inter,sans-serif;color:var(--mute);margin:16px 0 6px}
+ol,ul{margin:0;padding-left:22px}li{margin:4px 0}
+.chk{border-left:4px solid var(--ok);padding:8px 12px;background:var(--card);border-radius:0}
+.warn{border-left:4px solid var(--bad);padding:8px 12px;background:var(--card);border-radius:0;margin-top:10px}
+.wl{list-style:none;padding:0}.wl li{display:flex;gap:10px;align-items:center}
+.chip{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px Inter;color:#fff;border:2px solid #0006}
+.nav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.done{display:flex;gap:8px;align-items:center;margin-left:auto;font-size:15px}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-top:18px}
+.steps button{flex:none;min-height:40px;padding:0 12px;font-size:14px}
+.steps button.d::after{content:" ✓";color:var(--ok)}
+.steps button.cur{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tool{background:var(--card);border-radius:12px;padding:14px 16px}
+.tool b{display:block;font-family:Archivo;font-size:17px;margin-bottom:4px}
+.tool p{margin:0;font-size:15px}
+.joints{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.joints figure{margin:0;background:var(--card);border-radius:12px;padding:10px;text-align:center}
+.joints figcaption{font-size:14px}
+.joints svg{width:100%;height:90px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.vid li{margin:8px 0}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.card{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 1.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>Soldering the sunrise lamp board</h1>
+<p class="lede">One step at a time, on the 7 × 9 cm perfboard. The drawing is drawn the same way up as your photo and shows which holes to use (columns counted from the right edge, rows from the bottom edge). Parts sit on the top; wires run on the underside. Keep the breadboard lamp working until this board passes the last step.</p>
+
+<div class="steps" id="steps" role="tablist" aria-label="Steps"></div>
+
+<div class="main">
+ <div class="fig">
+  <div class="tog">
+   <button id="vTop" aria-pressed="true">Top (parts side)</button>
+   <button id="vUnder" aria-pressed="false">Underside (flipped)</button>
+  </div>
+  <svg id="board" viewBox="0 0 540 660" role="img" aria-label="Perfboard drawing"></svg>
+  <p class="hint" id="vhint"></p>
+ </div>
+ <div class="card" id="card"></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2>Tools on your bench</h2>
+<div class="grid3">
+ <div class="tool"><b>Soldering iron and stand</b><p>About 330 °C for leaded solder, 350–370 °C for lead-free. Always put it back in the stand, never on the table.</p></div>
+ <div class="tool"><b>Damp sponge or brass wool</b><p>Wipe the tip before every few joints. A clean, shiny tip moves heat; a black, crusty tip doesn't.</p></div>
+ <div class="tool"><b>Thin solder with flux inside</b><p>0.6–1 mm. The flux (the smoke) cleans the metal so solder flows. A "Flux 1.8" label means about 1.8 % of the solder is flux, which is enough for normal joints. Separate flux paste is optional: it helps on thick wire or when you redo a joint, because the flux in the solder burns off after a few seconds. Work with a window open or a fan pulling the smoke away.</p></div>
+ <div class="tool"><b>Flush cutters</b><p>Trim legs after soldering, flat side toward the board. Hold the leg end: it flies. Also cuts socket strips.</p></div>
+ <div class="tool"><b>Solid-core wire: 18 AWG red and 22 AWG green</b><p>Red 18 AWG (thick) only for wires 1–3, the strip current. Green 22 AWG for the other 17. Both lie flat on the pad and are soldered there. Don't push the thick red wire through a perfboard hole; it is too wide.</p></div>
+ <div class="tool"><b>Wire stripper</b><p>Removes 4 mm of plastic from the solid-core wire. Use the notch marked for your wire size so the copper isn't nicked.</p></div>
+ <div class="tool"><b>Solder wick and pump</b><p>Your undo button. Wick: lay it on the extra solder, press the iron on top, it soaks the solder up. Pump: cock it, melt the joint, press the button.</p></div>
+ <div class="tool"><b>Masking tape or helping hands</b><p>Holds parts in place when you flip the board. Tape across the top of a part works fine.</p></div>
+ <div class="tool"><b>Multimeter (yours: DT-832)</b><p>Black lead in the COM socket, red lead in the middle socket (VΩmA), never the 10A one. Turn the dial to the diode symbol with sound waves, between the 200 Ω mark and hFE: that is beep mode, and it tells you whether two points are connected. Dial on OFF when you are done. Used in the check step.</p></div>
+ <div class="tool"><b>Marker and phone camera</b><p>Write + and − next to the terminals. Zoom the camera on joints to spot bridges.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>One good joint, every time</h2>
+<ol>
+ <li><b>Heat:</b> touch the iron tip to the pad and the pin at the same time. Count one.</li>
+ <li><b>Feed:</b> push solder into the joint on the side away from the tip (not onto the tip). Stop when it forms a small cone. Count two.</li>
+ <li><b>Lift:</b> take the solder away, then the iron. Count three. Don't move the part for a few seconds.</li>
+</ol>
+<div class="joints">
+ <figure><svg viewBox="0 0 150 90" role="img" aria-label="Good joint"><rect x="10" y="62" width="130" height="10" fill="#1d4f8f"/><rect x="45" y="58" width="60" height="5" fill="#c9a24a"/><path d="M48 58 Q75 52 72 20 L78 20 Q75 52 102 58Z" fill="#cfd4da" stroke="#8a929c"/><rect x="72" y="4" width="6" height="70" fill="#9aa1a9"/></svg><figcaption><b style="color:var(--ok)">Good:</b> shiny cone, pad covered</figcaption></figure>
+ <figure><svg viewBox="0 0 150 90" role="img" aria-label="Ball joint"><rect x="10" y="62" width="130" height="10" fill="#1d4f8f"/><rect x="45" y="58" width="60" height="5" fill="#c9a24a"/><rect x="72" y="4" width="6" height="70" fill="#9aa1a9"/><circle cx="75" cy="40" r="15" fill="#cfd4da" stroke="#8a929c"/></svg><figcaption><b style="color:var(--bad)">Ball:</b> pad wasn't hot. Reheat both.</figcaption></figure>
+ <figure><svg viewBox="0 0 150 90" role="img" aria-label="Dull joint"><rect x="10" y="62" width="130" height="10" fill="#1d4f8f"/><rect x="45" y="58" width="60" height="5" fill="#c9a24a"/><path d="M50 58 Q60 40 72 38 L78 38 Q92 44 100 58Z" fill="#9c9f9a" stroke="#6f726d"/><rect x="72" y="4" width="6" height="70" fill="#9aa1a9"/></svg><figcaption><b style="color:var(--bad)">Dull, grainy:</b> moved while cooling. Reheat.</figcaption></figure>
+ <figure><svg viewBox="0 0 150 90" role="img" aria-label="Bridge"><rect x="5" y="62" width="140" height="10" fill="#1d4f8f"/><rect x="20" y="58" width="40" height="5" fill="#c9a24a"/><rect x="90" y="58" width="40" height="5" fill="#c9a24a"/><rect x="37" y="10" width="6" height="64" fill="#9aa1a9"/><rect x="107" y="10" width="6" height="64" fill="#9aa1a9"/><path d="M22 58 Q40 30 75 44 Q110 30 128 58Z" fill="#cfd4da" stroke="#8a929c"/></svg><figcaption><b style="color:var(--bad)">Bridge:</b> joins two pads. Remove with wick.</figcaption></figure>
+</div>
+<p class="hint" style="margin-top:12px">If a joint goes wrong: wick it clean and redo it. Never scrape a pad with metal; that's what lifted the pads on the old LCD.</p>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2>Wire list</h2>
+<p class="hint">Wires 1–3 are 18 AWG red (they carry the strip's current). Wires 4–20 are 22 AWG green. Because most wires are the same green, the tag colour tells you what each one does: put a small strip of tape or a marker dot of that colour on each end if you like.</p>
+<p class="hint">Every wire goes on the underside. Columns are counted from the right (USB) edge, rows from the bottom (terminal) edge, as in the drawing.</p>
+<div class="scroll"><table class="stack" id="wtab"><thead><tr><th>#</th><th>Use wire</th><th>Tag colour</th><th>From</th><th>To</th><th>Step</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Videos to watch first</h2>
+<ul class="vid">
+ <li><a href="https://www.youtube.com/watch?v=QKbJxytERvg">Collin's Lab: Soldering</a> (Adafruit). The calm, friendly basics. Start here.</li>
+ <li><a href="https://www.youtube.com/watch?v=fYz5nIHH0iY">EEVblog #183: through-hole soldering</a>. Exactly the kind of joints on this board, with common mistakes.</li>
+ <li><a href="https://www.youtube.com/watch?v=J5Sb21qbpEQ">EEVblog #180: soldering tools</a>. What each tool is for.</li>
+ <li><a href="https://youtu.be/l9Kbr8cPqOE">Using perfboard</a> (How Do You DIY). Running wires and joining points on a perfboard.</li>
+ <li><a href="https://blog.adafruit.com/2023/05/18/moving-from-solderless-breadboard-to-a-soldered-circuit/">Moving from breadboard to a soldered circuit</a> (Becky Stern). Your exact situation.</li>
+ <li><a href="https://makezine.com/article/technology/how-to-cut-header-pins">How to cut header pins</a> (Make). Cutting the socket strip to 4 and 3 holes.</li>
+ <li><a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering">Adafruit guide to excellent soldering</a>. Photos of good and bad joints to compare with yours.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const P=18,M=34,NC=25,NR=31;
+const NT=['D12','D11','D10','D9','D8','D7','D6','D5','D4','D3','D2','GND','RST','RX0','TX1'];
+const NB=['D13','3V3','REF','A0','A1','A2','A3','A4','A5','A6','A7','5V','RST','GND','VIN'];
+const USED=['D9','D7','GND','A4','A5','5V','VIN'];
+const COL={red:'#d7322a',black:'#2a2d33',blue:'#2f6fe0',orange:'#f08a12',green:'#22a35a',yellow:'#e9c21a',purple:'#8b4fd6',gray:'#7d8590',pink:'#e0529c'};
+const nt=n=>[NT.indexOf(n)+2,18],nb=n=>[NB.indexOf(n)+2,24];
+const PT={J1m:[2,3],J1p:[2,5],J2p:[2,9],J2m:[2,11],G:[13,4],D:[14,4],S:[15,4],R220a:[10,6],R220b:[10,2],R10a:[13,7],R10b:[13,11],
+ rGND:[18,27],rVCC:[18,28],rSDA:[18,29],rSCL:[18,30],lGND:[25,20],lVCC:[25,21],lSDA:[25,22],lSCL:[25,23],iM:[25,8],iP:[25,9],iS:[25,10]};
+const W=[
+ {n:1,c:'red',a:PT.J1p,b:PT.J2p,f:'12V + (J1 row 5)',t:'Strip + (J2 row 9)',s:6,bend:1.2},
+ {n:2,c:'black',a:PT.J1m,b:PT.S,f:'12V − (J1 row 3)',t:'MOSFET S (col 15)',s:6,bend:-1.2},
+ {n:3,c:'blue',a:PT.J2m,b:PT.D,f:'Strip − (J2 row 11)',t:'MOSFET D (col 14)',s:6,bend:1.4},
+ {n:4,c:'pink',a:nt('D9'),b:PT.R220a,f:'Nano D9',t:'220Ω top leg (col 10, row 6)',s:6,bend:2.4},
+ {n:5,c:'pink',a:PT.R220b,b:PT.G,f:'220Ω bottom leg (col 10, row 2)',t:'MOSFET G (col 13)',s:6,bend:-1.0},
+ {n:6,c:'gray',a:PT.G,b:PT.R10a,f:'MOSFET G (col 13)',t:'10kΩ leg (col 13, row 7)',s:6,bend:-0.8},
+ {n:7,c:'gray',a:PT.R10b,b:PT.S,f:'10kΩ leg (col 13, row 11)',t:'MOSFET S (col 15)',s:6,bend:1.4},
+ {n:8,c:'red',a:PT.J2p,b:nb('VIN'),f:'Strip + (J2 row 9)',t:'Nano VIN (bottom row, col 16)',s:7,bend:-2.2},
+ {n:9,c:'black',a:PT.S,b:nt('GND'),f:'MOSFET S (col 15)',t:'Nano GND (top row, col 13)',s:7,bend:1.5},
+ {n:10,c:'orange',a:nb('5V'),b:PT.rVCC,f:'Nano 5V (bottom row, col 13)',t:'RTC VCC',s:8,bend:-1},
+ {n:11,c:'orange',a:PT.rVCC,b:PT.iP,f:'RTC VCC',t:'IR socket +',s:8,bend:1.5},
+ {n:12,c:'orange',a:PT.iP,b:PT.lVCC,f:'IR socket +',t:'LCD socket VCC',s:8,bend:-1.2},
+ {n:13,c:'black',a:nb('GND'),b:PT.rGND,f:'Nano GND (bottom row, col 15)',t:'RTC GND',s:8,bend:1.2},
+ {n:14,c:'black',a:PT.rGND,b:PT.iM,f:'RTC GND',t:'IR socket −',s:8,bend:-1.6},
+ {n:15,c:'black',a:PT.iM,b:PT.lGND,f:'IR socket −',t:'LCD socket GND',s:8,bend:-1.4},
+ {n:16,c:'green',a:nb('A4'),b:PT.rSDA,f:'Nano A4 (bottom row, col 9)',t:'RTC SDA',s:9,bend:1.4},
+ {n:17,c:'green',a:PT.rSDA,b:PT.lSDA,f:'RTC SDA',t:'LCD socket SDA',s:9,bend:-2.6},
+ {n:18,c:'yellow',a:nb('A5'),b:PT.rSCL,f:'Nano A5 (bottom row, col 10)',t:'RTC SCL',s:9,bend:2.4},
+ {n:19,c:'yellow',a:PT.rSCL,b:PT.lSCL,f:'RTC SCL',t:'LCD socket SCL',s:9,bend:-3.4},
+ {n:20,c:'purple',a:nt('D7'),b:PT.iS,f:'Nano D7 (top row, col 7)',t:'IR socket S',s:10,bend:-1.6}
+];
+W.forEach(w=>{w.g=w.n<=3?'18':'22'});
+const PINS={1:[...NT.map((_,i)=>[i+2,18]),...NB.map((_,i)=>[i+2,24])],2:[PT.rGND,PT.rVCC,PT.rSDA,PT.rSCL,PT.lGND,PT.lVCC,PT.lSDA,PT.lSCL,PT.iM,PT.iP,PT.iS],3:[PT.J2p,PT.J2m],4:[PT.G,PT.D,PT.S],5:[PT.R10a,PT.R10b]};
+const BUILT=[PT.J1m,PT.J1p,PT.R220a,PT.R220b];
+const V='https://www.youtube.com/watch?v=';
+const S=[
+ {t:'Set up and practise',view:'top',why:'Ten practice joints first. Your first joints are always the worst, so make them on scrap.',
+  how:['Read the tools section below and watch the first two videos.','Heat the iron, wipe the tip, melt a little solder onto it so it shines ("tinning").','On the spare perfboard or the prototype shield, solder 5 resistor legs, a short piece of socket strip, and two wire ends onto pins.','Undo one joint with the wick, then redo it.'],
+  chk:['Your joints look like the "good" cone below, not a ball.'],vids:[['Collin\'s Lab: Soldering',V+'QKbJxytERvg']]},
+ {t:'Nano sockets',view:'top',why:'Sockets first. The Nano plugs into them, so it never touches the iron and can be swapped.',
+  parts:'Two 15-hole socket strips',
+  how:['Push both strips onto the Nano\'s pins, as if plugging it in. This holds them straight and the right distance apart.','The drawing matches your photo: USB end at the right edge, screw terminals at the bottom. Nano pins run from column 2 to column 16. The D12…TX1 row is row 18 and the D13…VIN row is row 24 (rows are counted from the bottom edge).','Flip the board face down. Solder only the 2 end pins of each strip.','Turn it over and check the strips sit flat. If one tilts, reheat its end pin and press the strip down with something plastic.','Pull the Nano out, then solder the other 26 pins.'],
+  chk:['30 shiny cones, no solder joining two neighbouring pins.'],vids:[['SparkFun: soldering headers','https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering/soldering-your-first-component']]},
+ {t:'RTC, LCD and IR sockets',view:'top',why:'The RTC plugs straight in. The LCD and IR plug in through male-to-female wires, because they sit in the front panel.',
+  parts:'Socket strip cut to 4, 4 and 3 holes',
+  how:['Cut the strip through the 5th hole (you lose that one hole). Pulling that hole\'s metal clip out with pliers first gives a cleaner cut.','RTC socket: column 18, rows 27–30. LCD socket: column 25, rows 20–23. IR socket: column 25, rows 8–10. The drawing shows my best reading of where your sockets are, so if yours are a hole or two away, that is fine: only the pin names matter.','Plug the RTC in. Read the 4 names printed by its pins and write them next to the socket with a marker. The drawing assumes GND, VCC, SDA, SCL from row 27 up to row 30; if yours differ, go by your labels.','The RTC stands upright on your board (its pins come out of its edge). That is fine, it just needs about 5 cm of height.','Cover the RTC\'s bent extra pins with tape so they can\'t touch anything.'],
+  chk:['Every socket stands straight. The RTC plugs in.'],vids:[['Make: cutting header pins','https://makezine.com/article/technology/how-to-cut-header-pins']]},
+ {t:'Screw terminals',view:'top',why:'The adapter and the strip screw in here instead of being soldered, so you can disconnect them.',
+  parts:'Two 2-way screw terminals',
+  how:['Your first terminal (J1, "12V in") is already done: wire openings facing the rear edge (the USB side), so the adapter wires come in from outside. Keep it as it is. The drawing puts its pins in column 2, rows 3 and 5, but that is my estimate from a photo, and the real columns may differ by a hole or two. It only matters for the underside wires, and I will correct it from a photo of your underside.','Write − next to row 3 and + next to row 5 with a marker. Row 3 is 12V −, row 5 is 12V +.','Second terminal (J2, "Strip"): same column and same direction, a couple of holes further along the rear edge (rows 9 and 11 in the drawing). Row 9 is Strip +, row 11 is Strip −. Label them.','These pins are thick. Hold the iron 2–3 seconds before adding solder, and use a bit more than for a socket.'],
+  chk:['Terminals sit flat and don\'t wiggle.'],warn:'These carry the strip\'s current (up to 3 A). Every joint here must be a full, shiny cone.'},
+ {t:'MOSFET',view:'top',why:'Same part as on the breadboard: the switch the Nano uses to dim the strip.',
+  parts:'IRLZ44N',
+  how:['Legs go into row 4: columns 13, 14, 15.','Printed text faces the Nano (up in the drawing). The metal tab faces the bottom edge.','Looking at the text, the legs are G, D, S from left to right. On this board that means G in column 13, D in column 14, S in column 15.','Push it in until the wider part of the legs stops it. Don\'t force it flat.','Solder the middle leg, check it stands straight, then the other two. About 3 seconds each.'],
+  chk:['The text faces the Nano.','Nothing metal touches the tab: the tab is connected to D.']},
+ {t:'The 10 kΩ resistor',view:'top',why:'It keeps the strip off while the Nano is starting up. The 220 Ω is already in.',
+  parts:'10 kΩ (brown-black-orange)',
+  how:['Your 220 Ω is already in: legs in column 10, rows 2 and 6. Check it is the 220 Ω (red-red-brown).','10 kΩ: stand it in column 13, legs in rows 7 and 11.','Solder both legs. Don\'t bend them over to the neighbours; the underside wires in the next step make the connections.','Trim the legs flush with the solder.'],
+  chk:['Both resistors stand straight and nothing touches the MOSFET body.']},
+ {t:'Switch wires',view:'under',why:'From here on you work on the underside, so the drawing is flipped: things that were on the right are now on the left.',wires:[1,2,3,4,5,6,7],
+  how:['Which wire: use the thick 18 AWG red wire for wires 1, 2 and 3 (they carry the strip current: 12V +, the ground return, and the strip −). Use the thin 22 AWG green wire for wires 4–7. Red does not mean + here: wires 2 and 3 are ground and strip −, so put a small piece of tape or a marker dot on each end of wires 2 and 3 to mark them.','For every wire: lay it along its path and cut it 2 cm longer. Strip 4 mm at both ends.','Tin each end: hold the iron on the copper and touch solder to it so it turns silver.','Lay the tinned end flat against the pin, on its pad. Heat both for 2 seconds and add a little solder.','Wire 1 joins the two terminals\' + pins together (12V + to Strip +).','Wires 4 and 5 are the gate path: Nano D9 → 220 Ω → G. Wires 6 and 7 are the 10 kΩ: from G to the resistor, and from the resistor to S.'],
+  chk:['Each wire touches only its own two pins.','The G pad has three things: the MOSFET leg, wire 5 and wire 6.','Tug each wire gently. It shouldn\'t move.'],warn:'Wires 1–3 carry the strip current, so use the 18 AWG red wire and make full, shiny joints. Heat the thick wire and the pad for 3 seconds before you add solder.'},
+ {t:'Power the Nano',view:'under',wires:[8,9],why:'12V feeds the Nano\'s VIN pin; its own regulator makes 5V from that. Ground ties the Nano to the adapter.',
+  how:['These wires and all the ones after them are 22 AWG green. Wire 8: Strip + to VIN. VIN is the last pin of the Nano\'s bottom row (row 24), at the end away from the USB.','Wire 9: MOSFET S to the Nano GND in the top row (row 18, the 12th pin from the USB end).','VIN and GND sit right next to RST. Small joints, and check for bridges.'],
+  chk:['No solder between VIN, GND and RST.'],warn:'Wire 8 goes to VIN, never to 5V. 12V on the 5V pin can damage the Nano and every module.'},
+ {t:'5V and ground chains',view:'under',wires:[10,11,12,13,14,15],why:'Like the breadboard rails: one wire from each 5V pin to the next, and the same for ground.',
+  how:['Orange chain: Nano 5V → RTC VCC → IR + → LCD VCC.','Black chain: Nano GND (bottom row) → RTC GND → IR − → LCD GND.','The chain goes RTC, then IR, then LCD so the wires stay short.','Where two wires meet at one pin, lay one on each side of the pin and solder them together in one joint.'],
+  chk:['Orange and black never meet.']},
+ {t:'SDA and SCL',view:'under',wires:[16,17,18,19],why:'The two I2C wires that both the clock and the screen share.',
+  how:['Green (SDA): Nano A4 → RTC SDA → LCD SDA.','Yellow (SCL): Nano A5 → RTC SCL → LCD SCL.','A4 and A5 are neighbours. Keep those two joints apart.'],chk:['Green goes only to SDA pins, yellow only to SCL pins.']},
+ {t:'IR signal',view:'under',wires:[20],why:'Last wire: the remote\'s signal goes to pin D7.',
+  how:['Purple: Nano D7 (top row, 6th pin from the USB end) → IR socket S.'],chk:['All 20 wires done. Compare with the wire list below.']},
+ {t:'Check before power',view:'under',why:'Most mistakes are caught here, before they can damage anything.',
+  how:['Brush off clipped legs and solder crumbs.','Look at every joint with a bright light from the side and your phone zoomed in.','Unplug USB and the adapter, and take the Nano and RTC out of their sockets.','Set up your DT-832: black lead in COM, red lead in the middle socket (VΩmA), dial on the diode symbol with sound waves (between 200 Ω and hFE). Touch the two probe tips together: it must beep and show 000.','Touch the probes to the two points you want to test. A beep means connected. No beep, with a "1" on the left of the screen, means not connected.','Must NOT beep: 12V + ↔ 12V −, Strip + ↔ Strip −, MOSFET G ↔ D, D ↔ S, G ↔ S, Nano 5V ↔ GND, VIN ↔ GND, VIN ↔ 5V.','Must beep: the two ends of every wire, for example J2 − ↔ MOSFET D (wire 3).','Resistance: turn the dial to 20k in the Ω area. G ↔ S reads about 10 (kΩ). Then 2000 in the Ω area: D9 ↔ G reads about 220 (Ω). Open circuit shows "1".','Dial back to OFF when you finish.','No multimeter? Do the visual check twice and go to the next step slowly.'],
+  chk:['Nothing beeps where it must not.'],warn:'If 12V + and 12V − beep, don\'t plug in the adapter. Look for a bridge, send me a photo of the underside.'},
+ {t:'First power-up',view:'top',why:'USB first, 12V second. If something is wrong, USB can\'t push much current.',
+  how:['Plug in the Nano (USB over the edge) and the RTC. Connect the LCD and IR with male-to-female wires: male end into the board socket, female end onto the module pin with the same name. No adapter, no strip yet.','Plug in USB. The LCD should show the time and the remote should work. Optional: dial on DCV 20 (top left of your dial), red probe on the Nano 5V pin, black on GND: it reads about 5.0.','Quick test: set fadeDuration to 20000 in the sketch, upload, set the wake time 2 minutes ahead. Unplug USB.','Screw in the adapter (red → 12V +, black → 12V −) and the strip (both reds → Strip +, both blacks → Strip −). Tug each wire.','Plug in the adapter and watch the fade. Optional: dial on DCV 20, red probe on 12V +, black on 12V − at the terminal: it reads about 12.','After a few minutes at full brightness, touch the MOSFET and the Nano\'s regulator (the small chip near VIN). Warm is fine; too hot to hold a finger on means unplug and tell me.','Set fadeDuration back to 20 minutes and upload. Done: the breadboard can be taken apart.'],
+  chk:['The light fades up on its own from the wall adapter.'],warn:'The adapter is 3 A and the full strip needs about 4 A. If brightness isn\'t capped in your code yet, avoid long runs at full brightness and ask me to add the cap.'}
+];
+let cur=0,view='top',done=[];
+try{const s=JSON.parse(localStorage.getItem('sunboard')||'{}');cur=s.cur||0;done=s.done||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('sunboard',JSON.stringify({cur,done}))}catch(e){}};
+const svg=document.getElementById('board');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function draw(){
+ const U=view==='under',si=cur;
+ const X=c=>U?M+c*P:M+(NC+1-c)*P,Y=r=>M+(NR+1-r)*P;
+ const R=(c1,r1,c2,r2,a)=>{const x1=X(c1),x2=X(c2),y1=Y(r1),y2=Y(r2);return `<rect x="${Math.min(x1,x2)}" y="${Math.min(y1,y2)}" width="${Math.abs(x2-x1)}" height="${Math.abs(y2-y1)}" ${a}/>`};
+ const T=(c,r,t,a='')=>`<text x="${X(c)}" y="${Y(r)}" ${a}>${esc(t)}</text>`;
+ const st=k=>k<si?'past':k===si?'now':'next';
+ const L='paint-order="stroke" stroke="#0b2140" stroke-width="3" fill="#fff" font-size="10" font-weight="600"';
+ const tk='font-size="11" fill="currentColor" opacity=".7" text-anchor="middle"';
+ let s=`<defs><symbol id="h" viewBox="-9 -9 18 18"><circle r="5.2" fill="#c3c9d1"/><circle r="2" fill="#0b2140"/></symbol></defs>`;
+ s+=`<rect x="${M-12}" y="${M-14}" width="${(NC+1)*P+24}" height="${(NR+1)*P+28}" rx="10" fill="#1d4f8f"/>`;
+ for(const r of [0,32])for(let c=1;c<=NC;c++)s+=`<rect x="${X(c)-5}" y="${Y(r)-9}" width="10" height="18" rx="5" fill="#c9a24a" opacity=".9"/>`;
+ for(let r=1;r<=NR;r++)for(let c=1;c<=NC;c++)s+=`<use href="#h" x="${X(c)-9}" y="${Y(r)-9}" width="18" height="18"/>`;
+ for(const c of [1,5,10,15,20,25])s+=`<text x="${X(c)}" y="${M-20}" ${tk}>${c}</text>`;
+ for(const r of [1,5,10,15,20,25,30])s+=`<text x="${M-20}" y="${Y(r)+4}" ${tk}>${r}</text>`;
+ s+=`<text x="${M+13*P}" y="${M+(NR+1)*P+30}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">${U?'Underside: flipped left to right. USB end is now on the left.':'Top: parts side, same way up as your photo. USB end at the right.'}</text>`;
+ s+=`<text x="${M-20}" y="${M-20}" font-size="10" fill="currentColor" opacity=".6" text-anchor="middle">col</text>`;
+ const ghost=k=>st(k)==='next'?'opacity=".22"':'';
+ const hl=k=>st(k)==='now'?'class="pulse" stroke="#f26b1d" stroke-width="3"':'';
+ const Lk=k=>st(k)==='next'?'opacity="0.18"':'';
+ if(!U){
+  s+=`<g ${ghost(1)}>${R(16.6,17.55,1.4,18.45,'fill="#121417"')}${R(16.6,23.55,1.4,24.45,'fill="#121417"')}</g>`;
+  if(si===1)s+=`<g class="pulse">${R(16.6,17.55,1.4,18.45,'fill="none" stroke="#f26b1d" stroke-width="3"')}${R(16.6,23.55,1.4,24.45,'fill="none" stroke="#f26b1d" stroke-width="3"')}</g>`;
+  const nanoOn=si>=12;
+  s+=`<g opacity="${nanoOn?1:.55}">${R(.9,20.2,-.9,21.8,'fill="#b9bec5" stroke="#555"')}${R(17,17.2,.3,24.8,nanoOn?'fill="#123f73" stroke="#fff" stroke-width="1.5" rx="4"':'fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4" rx="4"')}</g>`;
+  s+=T(8.5,21,nanoOn?'Arduino Nano':'Nano plugs in here (step 13)',`text-anchor="middle" ${L} font-size="12"`);
+  s+=T(-.3,21,'USB','text-anchor="middle" font-size="9" fill="#222" font-weight="700"');
+  NT.forEach((n,i)=>{if(USED.includes(n))s+=T(i+2,16.6,n,`text-anchor="middle" ${L}`)});
+  NB.forEach((n,i)=>{if(USED.includes(n))s+=T(i+2,(n==='A5'||n==='VIN')?25.9:25.2,n,`text-anchor="middle" ${L}`)});
+  const rtcOn=si>=12;
+  s+=`<g ${ghost(2)}>${R(17.55,26.55,18.45,30.45,'fill="#121417"')}${R(24.55,19.55,25.45,23.45,'fill="#121417"')}${R(24.55,7.55,25.45,10.45,'fill="#121417"')}</g>`;
+  if(si===2)s+=`<g class="pulse">${R(17.55,26.55,18.45,30.45,'fill="none" stroke="#f26b1d" stroke-width="3"')}${R(24.55,19.55,25.45,23.45,'fill="none" stroke="#f26b1d" stroke-width="3"')}${R(24.55,7.55,25.45,10.45,'fill="none" stroke="#f26b1d" stroke-width="3"')}</g>`;
+  s+=`<g opacity="${rtcOn?1:.5}">${R(17.2,26.7,18.8,30.3,'fill="#14365f" stroke="#fff"')}<circle cx="${X(20.4)}" cy="${Y(28.5)}" r="${1.6*P}" fill="none" stroke="#fff" stroke-dasharray="4 4"/></g>`;
+  s+=T(21.5,31.2,'RTC stands upright',`text-anchor="start" ${L}`);
+  ['GND','VCC','SDA','SCL'].forEach((n,i)=>{s+=T(16.6,27+i,n,`text-anchor="end" ${L} ${Lk(2)}`)});
+  ['GND','VCC','SDA','SCL'].forEach((n,i)=>{s+=T(23.5,20+i,n,`text-anchor="end" ${L} ${Lk(2)}`)});
+  ['−','+','S'].forEach((n,i)=>{s+=T(23.5,8+i,n,`text-anchor="end" ${L} ${Lk(2)}`)});
+  s+=T(25,24.4,'LCD','text-anchor="middle" '+L+' '+Lk(2));s+=T(25,11.2,'IR','text-anchor="middle" '+L+' '+Lk(2));
+  const term=(r0,k,lab,sg)=>`<g ${ghost(k)}>${R(.8,r0-2.2,5.5,r0+2.2,`fill="#2ea36b" stroke="#145c3a" rx="3" ${hl(k)}`)}${R(.8,r0-1.5,1.7,r0-.5,'fill="#0d3a24"')}${R(.8,r0+.5,1.7,r0+1.5,'fill="#0d3a24"')}<circle cx="${X(2)}" cy="${Y(r0-1)}" r="6" fill="#d8dde2" stroke="#555"/><circle cx="${X(2)}" cy="${Y(r0+1)}" r="6" fill="#d8dde2" stroke="#555"/>${T(6.0,r0-1,sg[0],`text-anchor="end" ${L}`)}${T(6.0,r0+1,sg[1],`text-anchor="end" ${L}`)}${T(3,r0+2.9,lab,`text-anchor="middle" ${L}`)}</g>`;
+  s+=term(4,0,'12V in (done)',['12V −','12V +']).replace(/opacity=".22"/,'');
+  s+=term(10,3,'Strip',['Strip +','Strip −']);
+  s+=`<g ${ghost(4)}>${R(12.6,2.4,15.4,3.1,'fill="#aeb4bb" stroke="#666"')}${R(12.6,3.1,15.4,5,`fill="#1b1d21" stroke="#000" rx="2" ${hl(4)}`)}</g>`;
+  ['G','D','S'].forEach((n,i)=>{s+=T(13+i,3.9,n,`text-anchor="middle" font-size="10" font-weight="700" fill="#fff" ${Lk(4)}`)});
+  s+=T(15.9,3.9,'text faces Nano ↑',`text-anchor="end" ${L} ${Lk(4)}`);
+  const res=(c,r1,r2,k,done)=>`<g ${done?'':ghost(k)}><line x1="${X(c)}" y1="${Y(r1)}" x2="${X(c)}" y2="${Y(r2)}" stroke="#d6dade" stroke-width="2.5"/>${R(c-.32,r1+.75,c+.32,r2-.75,`fill="#6fb6e8" stroke="#2a5d86" rx="5" ${done?'':hl(k)}`)}</g>`;
+  s+=res(10,2,6,5,true)+res(13,7,11,5,false);
+  s+=T(10.7,4,'220 Ω (done)',`text-anchor="start" ${L}`)+T(13.7,9,'10 kΩ',`text-anchor="start" ${L} ${Lk(5)}`);
+ } else {
+  const ghostO=a=>`fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-dasharray="4 4" ${a||''}`;
+  s+=R(17,17.2,.3,24.8,ghostO('rx="4"'))+R(17.2,26.7,18.8,30.3,ghostO())+R(.8,1.8,5.5,6.2,ghostO())+R(.8,7.8,5.5,12.2,ghostO());
+  for(const [c,r] of BUILT)s+=`<circle cx="${X(c)}" cy="${Y(r)}" r="5.6" fill="#e9edf1" stroke="#7d8590"/>`;
+  for(const k of [1,2,3,4,5]){const z=st(k);if(z==='next')continue;for(const [c,r] of PINS[k])s+=`<circle cx="${X(c)}" cy="${Y(r)}" r="5.6" fill="${z==='now'?'#f26b1d':'#e9edf1'}" stroke="#7d8590" ${z==='now'?'class="pulse"':''}/>`;}
+  for(const w of W){const z=st(w.s);if(z==='next')continue;
+   const [ac,ar]=w.a,[bc,br]=w.b;
+   const ax=X(ac),ay=Y(ar),bx=X(bc),by=Y(br),mx=(ax+bx)/2,my=(ay+by)/2,dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy)||1;
+   const kx=mx+(-dy/len)*w.bend*P,ky=my+(dx/len)*w.bend*P;
+   const d=`M${ax} ${ay} Q${kx} ${ky} ${bx} ${by}`;
+   const op=z==='now'?1:.55;
+   const tx=.25*ax+.5*kx+.25*bx,ty=.25*ay+.5*ky+.25*by;
+   s+=`<g opacity="${op}"><path d="${d}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="${w.g==='18'?9:7}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${w.g==='18'?COL.red:COL.green}" stroke-width="${w.g==='18'?6.4:4.2}" stroke-linecap="round"/><circle cx="${tx}" cy="${ty}" r="9" fill="${COL[w.c]}" stroke="#fff" stroke-width="1.5"/><text x="${tx}" y="${ty+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="${w.c==='yellow'?'#222':'#fff'}">${w.n}</text></g>`;}
+  const lab=(p,t,dx,dy,k,an='middle')=>{if(st(k)==='next')return '';return `<text x="${X(p[0])+dx}" y="${Y(p[1])+dy}" text-anchor="${an}" ${L}>${esc(t)}</text>`};
+  s+=lab(PT.J1m,'12V −',-10,4,3,'start')+lab(PT.J1p,'12V +',-10,4,3,'start')+lab(PT.J2p,'Strip +',-10,4,3,'start')+lab(PT.J2m,'Strip −',-10,4,3,'start');
+  s+=lab(PT.G,'G',0,-9,4)+lab(PT.D,'D',0,-9,4)+lab(PT.S,'S',0,-9,4);
+  s+=lab(PT.R220a,'220Ω',10,4,5,'start')+lab(PT.R220b,'220Ω',10,4,5,'start')+lab(PT.R10a,'10k',-10,4,5,'end')+lab(PT.R10b,'10k',-10,4,5,'end');
+  NT.forEach((n,i)=>{if(USED.includes(n))s+=lab([i+2,18],n,0,16,1)});
+  NB.forEach((n,i)=>{if(USED.includes(n))s+=lab([i+2,24],n,0,(n==='A5'||n==='VIN')?-22:-9,1)});
+  ['GND','VCC','SDA','SCL'].forEach((n,i)=>{s+=lab([18,27+i],'RTC '+n,10,4,2,'start')});
+  ['GND','VCC','SDA','SCL'].forEach((n,i)=>{s+=lab([25,20+i],'LCD '+n,10,4,2,'start')});
+  ['−','+','S'].forEach((n,i)=>{s+=lab([25,8+i],'IR '+n,10,4,2,'start')});
+ }
+ svg.innerHTML=s;
+ document.getElementById('vTop').setAttribute('aria-pressed',!U);
+ document.getElementById('vUnder').setAttribute('aria-pressed',U);
+ document.getElementById('vhint').textContent=U?'Underside: face down, left and right swapped. Thick red line = 18 AWG red wire, thin green line = 22 AWG green wire. The number chip shows what the wire does (its tag colour).':'Faint parts come in later steps. Orange marks this step. The photo-matching view: USB at the right, terminals at the bottom.';
+}
+function card(){
+ const s=S[cur],c=document.getElementById('card');
+ let h=`<div class="count">Step ${cur+1} of ${S.length}</div><h3>${esc(s.t)}</h3><p class="why">${esc(s.why)}</p>`;
+ if(s.parts)h+=`<h4>Parts</h4><p style="margin:0">${esc(s.parts)}</p>`;
+ if(s.wires)h+=`<h4>Wires (see the numbers on the drawing)</h4><ul class="wl">${s.wires.map(n=>{const w=W[n-1];return `<li><span class="chip" style="background:${COL[w.c]};color:${w.c==='yellow'?'#222':'#fff'}">${n}</span><span>${esc(w.f)} → ${esc(w.t)}</span></li>`}).join('')}</ul>`;
+ h+=`<h4>How</h4><ol>${s.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+ if(s.flip)h+=`<p class="hint">Tap “Underside” to see where each leg bends.</p>`;
+ if(s.chk)h+=`<h4>Check before moving on</h4><div class="chk">${s.chk.map(esc).join('<br>')}</div>`;
+ if(s.warn)h+=`<div class="warn">${esc(s.warn)}</div>`;
+ if(s.vids)h+=`<h4>Watch</h4><ul>${s.vids.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>`;
+ h+=`<div class="nav"><button id="prev" ${cur===0?'disabled':''}>Back</button><button id="next" class="pri" ${cur===S.length-1?'disabled':''}>Next step</button><label class="done"><input type="checkbox" id="dn" ${done.includes(cur)?'checked':''}> Done</label></div>`;
+ c.innerHTML=h;
+ document.getElementById('prev').onclick=()=>go(cur-1);
+ document.getElementById('next').onclick=()=>go(cur+1);
+ document.getElementById('dn').onchange=e=>{done=done.filter(x=>x!==cur);if(e.target.checked)done.push(cur);save();tabs()};
+}
+function tabs(){
+ document.getElementById('steps').innerHTML=S.map((s,i)=>`<button role="tab" aria-selected="${i===cur}" class="${i===cur?'cur':''} ${done.includes(i)?'d':''}" data-i="${i}">${i+1}. ${esc(s.t)}</button>`).join('');
+ const b=document.querySelector('#steps .cur');if(b)b.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));view=S[cur].view;save();tabs();card();draw()}
+document.getElementById('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+document.getElementById('vTop').onclick=()=>{view='top';draw()};
+document.getElementById('vUnder').onclick=()=>{view='under';draw()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+document.querySelector('#wtab tbody').innerHTML=W.map(w=>`<tr><td>${w.n}</td><td>${w.g} AWG ${w.g==='18'?'red':'green'}</td><td><span class="chip" style="display:inline-grid;width:18px;height:18px;vertical-align:-3px;background:${COL[w.c]}"></span> ${w.c}</td><td>${esc(w.f)}</td><td>${esc(w.t)}</td><td>${w.s+1}</td></tr>`).join('');
+go(cur);
+}
+</script>
+</body>
+</html>
