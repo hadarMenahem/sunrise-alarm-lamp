@@ -7,9 +7,9 @@ real-time clock keeps the time through power cuts.
 
 It was built as a learning project: first a Tinkercad simulation, then a
 breadboard with an Arduino Uno, then a soldered perfboard with an Arduino
-Nano. These notes are reconstructed from the sketches, the project's progress
-file and the build conversations. Anything not confirmed there is marked
-**[CHECK]**.
+Nano. These are my detailed engineering notes: parts, wiring, how the code
+works, and every problem I hit along the way. The [README](../README.md) has
+the short version. Details I haven't verified are marked *(not verified)*.
 
 ---
 
@@ -19,20 +19,20 @@ file and the build conversations. Anything not confirmed there is marked
 |---|---|---|
 | Microcontroller (final) | Arduino Nano clone, ATmega328P, **CH340** USB chip, **USB-C** | Plugs into female header sockets on the perfboard. Upload with Board "Arduino Nano", Processor **"ATmega328P (Old Bootloader)"** |
 | Microcontroller (v1) | Arduino Uno | Breadboard version only; retired |
-| Real-time clock | **DS3231** module (I2C address **0x68**), with coin cell | Has a 6-pin header (32K, SQW, SCL, SDA, VCC, GND) and a 4-pin header (SCL, SDA, VCC, GND). The coin cell in the photos is a CR2032 [CHECK] |
-| Display | **LCD 1602** (16x2) with **I2C backpack**, address **0x27** | 4 pins: GND, VCC, SDA, SCL. Contrast = blue trimmer on the backpack. Backpack chip assumed PCF8574 [CHECK]. A spare is on hand |
+| Real-time clock | **DS3231** module (I2C address **0x68**), with coin cell | Has a 6-pin header (32K, SQW, SCL, SDA, VCC, GND) and a 4-pin header (SCL, SDA, VCC, GND). The coin cell in the photos is a CR2032 *(not verified)* |
+| Display | **LCD 1602** (16x2) with **I2C backpack**, address **0x27** | 4 pins: GND, VCC, SDA, SCL. Contrast = blue trimmer on the backpack. Backpack chip assumed PCF8574 *(not verified)*. A spare is on hand |
 | Display (v1, retired) | 16-pin parallel LCD 1602 | Damaged while soldering (pads scraped); replaced by the I2C version |
-| IR receiver | 3-pin module (−, +, S), about 18 x 15 mm board, right-angle header | Receiver can is marked "1838" in a photo, so likely a VS1838B-type [CHECK] |
+| IR receiver | 3-pin module (−, +, S), about 18 x 15 mm board, right-angle header | Receiver can is marked "1838" in a photo, so likely a VS1838B-type *(not verified)* |
 | IR remote | 17-key remote (0–9, *, #, OK, 4 arrows), **CR2025** battery | Codes listed in section 3 |
-| LED strip | **12 V COB strip**, cool white, 8 mm wide, sticker **"12VCW50"** | Bought as a **5 m** reel with red/black leads on both ends. **Cut to 3 m** on a marked cut line, fed from one end only. Estimated ~10 W/m: ~50 W / ~4.2 A for 5 m, ~30 W / ~2.5 A for 3 m [CHECK: estimate from the label, not measured] |
+| LED strip | **12 V COB strip**, cool white, 8 mm wide, sticker **"12VCW50"** | Bought as a **5 m** reel with red/black leads on both ends. **Cut to 3 m** on a marked cut line, fed from one end only. Estimated ~10 W/m: ~50 W / ~4.2 A for 5 m, ~30 W / ~2.5 A for 3 m *(not verified: estimate from the label, not measured)* |
 | Switching transistor | **IRLZ44N** logic-level N-channel MOSFET, TO-220 | Low-side switch on the strip's − wire |
 | Gate resistor | **220 Ω** | Arduino pin 9 → MOSFET Gate; limits the pin's current when it switches |
 | Pull-down resistor | **10 kΩ** | MOSFET Gate → ground; keeps the strip off while the Arduino boots |
 | Power supply | **12 V 3 A DC adapter** (Europlug) | Barrel plug cut off; bare red/black wires go into a screw terminal. Cable about 4 mm thick |
-| Board | **Perfboard 70 x 90 mm**, plain (every hole separate), blue | About 25 x 31 holes measured from a photo (an earlier note said 24 x 32) [CHECK] |
+| Board | **Perfboard 70 x 90 mm**, plain (every hole separate), blue | About 25 x 31 holes measured from a photo (an earlier note said 24 x 32) *(not verified)* |
 | Connectors | Two 2-way screw terminals (12V in, strip), female header strips (2 x 15 for the Nano, 6 for the RTC, 4 for the LCD, 3 for the IR) | LCD and IR are connected by **200 mm male-to-female jumper wires** so they can sit in the front panel |
 | Hookup wire | Solid-core: **18 AWG red** for the three strip-current wires, **22 AWG green** for everything else | |
-| Libraries | RTClib (Adafruit), LiquidCrystal_I2C, IRremote (uses `IRremote.hpp` / `IrReceiver`, so version 3 or later), EEPROM, Wire | Exact library versions not recorded [CHECK] |
+| Libraries | RTClib (Adafruit), LiquidCrystal_I2C, IRremote (uses `IRremote.hpp` / `IrReceiver`, so version 3 or later), EEPROM, Wire | Exact library versions not recorded *(not verified)* |
 | Enclosure | 3D printed in PLA on an Ender 3 Pro (OpenSCAD model `sunrise_tower.scad`) | Separate write-up; not covered here |
 
 ---
@@ -100,8 +100,8 @@ from left to right.
 - **Brightness cap.** `maxBrightness = 180` (about 70%) was added on
   3 Dec 2026, when the strip was still 5 m (~4.2 A) on a 3 A adapter. After
   cutting to 3 m (~2.5 A) the plan was to raise it to 230 for the first long
-  run, check the PLA core's temperature, then go to 255. The value now on
-  the lamp is unknown [CHECK].
+  run, check the PLA core's temperature, then go to 255. The sketch in this
+  repository still uses 180.
 - **Turn off early.** The **#** button turns the light off at any time.
 
 ### Setting the alarm with the remote
@@ -150,9 +150,7 @@ The DS3231 keeps time on its coin cell. To set it:
 2. Then **immediately re-upload the lamp sketch**. Otherwise every restart
    sets the clock back to that compile time.
 
-The project notes also describe a version with typed-in numbers,
-`rtc.adjust(DateTime(Y, M, D, h, m, s))`. Which one is in use is unknown
-[CHECK]. The RTC does not follow daylight saving, so set it again after a
+The RTC does not follow daylight saving, so set it again after a
 clock change. Removing the coin cell erases the time.
 
 ### Startup safeguards (added 3 Dec 2026, see problem 13)
@@ -167,7 +165,7 @@ clock change. Removing the coin cell erases the time.
 ## 4. Problems we hit, in order
 
 Problems 1–8 are recorded in the project notes only as one-line lessons, so
-their exact narrowing-down steps aren't recorded here [CHECK]. Problems 9
+their exact narrowing-down steps aren't recorded here. Problems 9
 onward come from the full transcript.
 
 ### Breadboard + Uno
@@ -195,12 +193,12 @@ onward come from the full transcript.
 
 **5. The RTC time was wrong after setting it from the compile time.**
 - Root cause: the Arduino IDE reused a cached build, so `__DATE__` /
-  `__TIME__` was older than expected [CHECK: details].
+  `__TIME__` was older than expected *(details not recorded)*.
 
 **6. The clock reset or the sketch restarted unexpectedly.**
 - Root cause: opening the Serial Monitor resets the Uno. With a sketch that
   calls `rtc.adjust()` in `setup()`, each reset writes the old compile time
-  to the RTC again [CHECK: the link between 5 and 6 isn't recorded].
+  to the RTC again *(not verified)*.
 
 **7. The Arduino didn't run from the 12 V adapter.**
 - Root cause: a faulty jumper wire that looked fine cut the VIN connection.
@@ -266,7 +264,7 @@ This one took the longest. It happened several times.
   - After unplugging and reseating everything: both `0x27` and `0x68`
     found, and the lamp sketch ran.
 - At the time this was put down to a loose contact. In hindsight it may
-  have been the same RTC lock-up described below [CHECK].
+  have been the same RTC lock-up described below *(not verified)*.
 
 *Session 2 (same day).*
 - After reseating the strip wires and powering up again, the scan froze
@@ -277,17 +275,19 @@ This one took the longest. It happened several times.
 
 *Session 3 (same day), the "worked on first power-up, failed after
 replugging" bug.*
-- Everything worked. The user unplugged USB and the 12 V adapter, plugged
+- Everything worked. I unplugged USB and the 12 V adapter, plugged
   back in to show someone, and the lamp was frozen again: blocks on the LCD,
   and the scanner hung at `scanning...`.
 
 **Root cause: what was wrong in the code.** This is a diagnosis from the
-symptoms. It was not confirmed with a logic analyzer or oscilloscope
-[CHECK].
+symptoms. It was not confirmed with a logic analyzer or oscilloscope.
 
 The DS3231 has its own coin cell and keeps running when the lamp is
-unplugged. Its datasheet says its I2C interface stays active on battery
-[CHECK: confirm the exact wording]. The Nano and LCD lose power. The
+unplugged. Its datasheet says the I2C interface works whenever either VCC or the
+battery is valid, and warns about exactly this case: if the microcontroller
+resets in the middle of a read, the two can fall out of sync. Its suggested
+recovery is to toggle SCL until SDA goes high, which is what the fix below
+does. The Nano and LCD lose power. The
 original sketch had three problems that together turned an ordinary unplug
 into a lock-up:
 
@@ -331,7 +331,7 @@ board's wiring.
   give up after 25 ms instead of hanging forever. `lcd.init()` and
   `rtc.begin()` call `Wire.begin()` again after this line. Whether the
   timeout setting survives those calls in the installed core hasn't been
-  checked [CHECK].
+  checked *(not verified)*.
 - **RTC reads limited to every 200 ms** with `millis()`, matching the screen
   refresh rate. This shrinks the chance that an unplug cuts a read in half
   from almost certain to small.
@@ -340,8 +340,8 @@ board's wiring.
 - After uploading the fix on 5 Dec 2026, the lamp started and the LCD showed
   the time. The time was wrong only because the coin cell had been removed
   earlier, and was reset with `set_rtc_time.ino`.
-- The suggested test was to unplug and replug 4–5 times and check that the
-  time appears every time. Its result isn't recorded [CHECK].
+- Replug test (11 Dec 2026): passed. I unplugged and replugged the lamp
+  several times, and the time came back on the LCD every time.
 - Operating rule: unplug USB and the adapter before removing or inserting
   any module.
 
@@ -392,7 +392,7 @@ printed, and was tracked down that day.
     or froze the Nano, which explains # not responding.
   - The touch depended on how the board was flexed, which is why results
     changed from test to test. That probably explains why test 7 showed no
-    whine [CHECK].
+    whine *(not verified)*.
 - **Fix:** the joints were desoldered and redone, with the bare wire kept
   away from the neighbouring joint. The strip has faded up normally since.
 - **Wrong turns along the way:** a loose screw-terminal clamp, a stray strand
@@ -402,7 +402,7 @@ printed, and was tracked down that day.
   power-up, check that no bare wire runs past another net's joint, and
   insulate close spots with tape or hot glue. A 0 V reading across a load
   that should be powered means its two ends are shorted together.
-- The 3 Dec occurrence was probably the same bridge [CHECK].
+- The 3 Dec occurrence was probably the same bridge *(not verified)*.
 
 **15. Wrong time on the clock.**
 - Symptom: the LCD showed about 4 a.m. at 8:51 p.m. (10 Dec 2026).
@@ -428,8 +428,8 @@ printed, and was tracked down that day.
 | Version | Hardware | Software | Status |
 |---|---|---|---|
 | v0: simulation (Sept 2026) | Tinkercad: Uno, generic nMOS transistor, plain LED on 5 V | Basic PWM fade | Checked the wiring logic before the parts arrived |
-| v1: breadboard (Oct–Nov 2026) | **Arduino Uno**, IRLZ44N, 220 Ω + 10 kΩ, DS3231, 12 V 3 A adapter (Uno on VIN), 5 m strip (both ends' leads in parallel) | Stages: `fade_test.ino` → `fade_then_off.ino` (type 0 in Serial Monitor to stop) → `sunrise_alarm.ino` (wake time hard-coded, Serial log) → parallel LCD (`lcd_clock_test.ino`, pins 12, 11, 5, 4, 3, 2) → I2C LCD (`lcd_i2c_clock_test.ino`) → **`sunrise_alarm_remote.ino`** (IR remote on D7, EEPROM) | Worked; woke the user at 04:30. A TM1637 7-segment clock (`clock_7seg_test.ino`, pins 8/10) was also tried; whether it was used in the build is unknown [CHECK]. An ESP32 for phone control was considered but not adopted |
-| v2: perfboard (Dec 2026) | **Arduino Nano clone (CH340, USB-C)** in sockets on a **70 x 90 mm perfboard**; RTC standing upright in a socket; LCD and IR on 200 mm jumper wires to the front panel; two screw terminals; strip cut to **3 m** | Same sketch, plus I2C bus recovery, Wire timeout, 200 ms RTC reads and `maxBrightness` (3 Dec 2026) | Working on the 12 V adapter alone after the fix in problem 14 (10 Dec 2026). Enclosure ("tower", OpenSCAD) printed; assembly next. Next step considered: a custom PCB |
+| v1: breadboard (Oct–Nov 2026) | **Arduino Uno**, IRLZ44N, 220 Ω + 10 kΩ, DS3231, 12 V 3 A adapter (Uno on VIN), 5 m strip (both ends' leads in parallel) | Stages: `fade_test.ino` → `fade_then_off.ino` (type 0 in Serial Monitor to stop) → `sunrise_alarm.ino` (wake time hard-coded, Serial log) → parallel LCD (`lcd_clock_test.ino`, pins 12, 11, 5, 4, 3, 2) → I2C LCD (`lcd_i2c_clock_test.ino`) → **`sunrise_alarm_remote.ino`** (IR remote on D7, EEPROM) | Worked; woke me at 04:30. A TM1637 7-segment clock (`clock_7seg_test.ino`, pins 8/10) was also tried; whether it was used in the build is unknown *(not verified)*. An ESP32 for phone control is the planned next step |
+| v2: perfboard (Dec 2026) | **Arduino Nano clone (CH340, USB-C)** in sockets on a **70 x 90 mm perfboard**; RTC standing upright in a socket; LCD and IR on 200 mm jumper wires to the front panel; two screw terminals; strip cut to **3 m** | Same sketch, plus I2C bus recovery, Wire timeout, 200 ms RTC reads and `maxBrightness` (3 Dec 2026) | Working on the 12 V adapter alone after the fix in problem 14 (10 Dec 2026). Enclosure ("tower", OpenSCAD) printed and assembled (11 Dec 2026). Next step considered: a custom PCB |
 
 ---
 
@@ -443,4 +443,5 @@ printed, and was tracked down that day.
 | `firmware/ir_code_reader/` | Prints the remote's button codes |
 | `firmware/fade_test/`, `fade_then_off/`, `sunrise_alarm/`, `lcd_clock_test/`, `lcd_i2c_clock_test/`, `clock_7seg_test/` | Earlier steps, kept for reference |
 | `enclosure/` | OpenSCAD model of the "tower" enclosure (`sunrise_tower.scad`) |
+| `docs/images/perfboard_layout.png` | Perfboard layout, parts side and wiring side |
 | `docs/board_guide.html` | Step-by-step perfboard soldering guide (open in a browser) |
