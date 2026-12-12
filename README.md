@@ -3,7 +3,7 @@
 A bedside lamp that wakes me with a slow artificial sunrise instead of an alarm sound. It runs on an Arduino Nano with a DS3231 real-time clock, and a MOSFET drives a 12 V LED strip. I set the wake time with an IR remote and see it on a 16x2 LCD. I hand-soldered the electronics on perfboard and housed them in a 3D-printed enclosure.
 
 <p align="center">
-  <img src="docs/images/00_finished_lamp.jpg" width="320" alt="The finished lamp: white light tower on a black base with the LCD in front">
+  <img src="docs/images/00_finished_lamp.jpg" width="320" alt="The finished lamp lit up, with the LCD showing the time and Sunrise...">
 </p>
 
 **Build video (1 min):** _link coming_
