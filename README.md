@@ -6,7 +6,7 @@ A bedside lamp that wakes me with a slow artificial sunrise instead of an alarm 
   <img src="docs/images/00_finished_lamp.jpg" width="320" alt="The finished lamp lit up, with the LCD showing the time and Sunrise...">
 </p>
 
-**Build video (1 min):** 
+**Build video:** 
 
 https://github.com/user-attachments/assets/aa17a2b5-049b-43f8-b974-b8f42d2879b8
 
