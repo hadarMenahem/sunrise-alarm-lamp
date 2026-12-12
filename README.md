@@ -38,21 +38,6 @@ I often get up before sunrise to surf before work, which meant waking up in the 
 | Power | 12 V 3 A adapter; the Nano runs from it through VIN |
 | Board | 70 x 90 mm perfboard, screw terminals, female headers |
 
-### Wiring
-
-```
-12 V adapter + ──┬─────────────── Strip +
-                 └─ Nano VIN
-Strip − ──────── Drain ┐
-                       IRLZ44N
-Nano D9 ─ 220 Ω ─ Gate ┤
-                10 kΩ to GND
-GND ─────────── Source ┘  (12 V − and Nano GND joined)
-
-I2C:  A4 = SDA, A5 = SCL  →  DS3231 (0x68) and LCD backpack (0x27)
-D7:   IR receiver signal
-5V:   DS3231, LCD and IR receiver
-```
 
 Perfboard layout (parts side and wiring side):
 
